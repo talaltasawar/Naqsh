@@ -2,10 +2,14 @@ import { Link } from "react-router-dom";
 import { Star, Plus } from "lucide-react";
 
 export default function ProductCard({ product, onAddToCart }) {
+  const productId = product._id || product.id;
+
   return (
     <div className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col">
-      {/* Clickable Image Container */}
-      <Link to={`/product/${product.id}`} className="relative aspect-[4/5] bg-slate-100 overflow-hidden">
+      <Link
+        to={`/product/${productId}`}
+        className="relative aspect-4/5 bg-slate-100 overflow-hidden"
+      >
         <img
           src={product.image}
           alt={product.name}
@@ -18,7 +22,6 @@ export default function ProductCard({ product, onAddToCart }) {
         )}
       </Link>
 
-      {/* Product Info */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
@@ -30,7 +33,7 @@ export default function ProductCard({ product, onAddToCart }) {
           </div>
 
           <Link
-            to={`/product/${product.id}`}
+            to={`/product/${productId}`}
             className="font-semibold text-slate-900 hover:text-emerald-600 transition line-clamp-1"
           >
             {product.name}
